@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep AI - Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; }</style>
+</head>
+<body class="text-white h-screen flex flex-col overflow-hidden">
+
+    <!-- Navbar -->
+    <nav class="flex items-center justify-between px-10 py-4 w-full">
+        <div class="flex items-center gap-2">
+            <div class="bg-[#6a5acd] text-white font-bold rounded-full w-8 h-8 flex items-center justify-center text-sm">C</div>
+            <span class="font-bold text-[16px] tracking-wide">CareerPrep AI</span>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-8 text-[14px] text-gray-400">
+            <a href="#howitworks" class="hover:text-white transition">How it works</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="login.html" class="hidden md:block text-[14px] font-medium hover:text-gray-300 transition">Log in</a>
+            <a href="login.html" class="bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-5 py-2 rounded-md text-[14px] font-semibold transition">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-10 flex items-center py-4">
+        <div class="grid md:grid-cols-2 gap-10 w-full items-center">
+            
+            <!-- Left Side -->
+            <div>
+                <span class="inline-block bg-[#1a1f33] text-gray-300 text-[11px] px-3 py-1 rounded-full mb-4 border border-[#2d3748]">
+                    AI-powered career prep
+                </span>
+                <h1 class="text-[42px] font-bold leading-[1.1] mb-4 tracking-tight">
+                    Fix your CV. Find the <br/> right job. Ace the <br/> interview.
+                </h1>
+                <p class="text-gray-400 mb-6 text-[15px] max-w-[420px] leading-relaxed">
+                    Upload your CV, get AI-optimized formatting, match with top Pakistani companies and practice with a realistic HR and Technical mock interview.
+                </p>
+                
+                <div class="flex flex-row gap-3">
+                    <a href="login.html" class="bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-6 py-2.5 rounded-md text-[14px] font-semibold transition shadow-lg shadow-[#6a5acd]/20">
+                        Get Started Free
+                    </a>
+                    <a href="login.html" class="bg-[#1a1f33] hover:bg-[#252b42] text-white px-6 py-2.5 rounded-md text-[14px] font-semibold transition border border-[#2d3748]">
+                        Watch Demo
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side Mockup -->
+            <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-5 shadow-2xl">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <p class="text-gray-400 text-[13px] mb-1">CV Score</p>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-[42px] font-bold text-[#8b7df5] leading-none">84</span>
+                            <span class="text-gray-500 text-[14px]">/100</span>
+                        </div>
+                    </div>
+                    <span class="bg-[#143324] text-[#4ade80] text-[11px] px-2.5 py-1 rounded-full border border-[#166534]">
+                        +18 after optimization
+                    </span>
+                </div>
+                
+                <div class="space-y-3 mt-4">
+                    <div class="bg-[#1a1f33] p-3 rounded-xl flex justify-between items-center border border-[#2d3748]">
+                        <div>
+                            <p class="font-semibold text-[13px]">Junior Software Engineer</p>
+                            <p class="text-[11px] text-gray-500 mt-0.5">Systems Limited, Lahore</p>
+                        </div>
+                        <span class="text-[#4ade80] text-[12px] font-bold bg-[#143324] px-2 py-0.5 rounded-md">94% match</span>
+                    </div>
+                    <div class="bg-[#1a1f33] p-3 rounded-xl flex justify-between items-center border border-[#2d3748]">
+                        <div>
+                            <p class="font-semibold text-[13px]">Full Stack Developer</p>
+                            <p class="text-[11px] text-gray-500 mt-0.5">NetSol, Lahore</p>
+                        </div>
+                        <span class="text-[#4ade80] text-[12px] font-bold bg-[#143324] px-2 py-0.5 rounded-md">91% match</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- How it works Section (Naya Add Kiya Hai) -->
+    <section id="howitworks" class="w-full max-w-[1200px] mx-auto px-10 pb-8 mt-4">
+        <h2 class="text-[18px] font-bold mb-4">How it works</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Step 1 -->
+            <div class="bg-[#111827] border border-[#1f2937] p-4 rounded-xl hover:border-[#6a5acd]/50 transition">
+                <div class="bg-[#1a1f33] w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-gray-300 mb-3 border border-[#2d3748]">1</div>
+                <h3 class="font-semibold text-[13px] mb-1">Upload CV</h3>
+                <p class="text-[11px] text-gray-400">Drop your PDF</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="bg-[#111827] border border-[#1f2937] p-4 rounded-xl hover:border-[#6a5acd]/50 transition">
+                <div class="bg-[#1a1f33] w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-gray-300 mb-3 border border-[#2d3748]">2</div>
+                <h3 class="font-semibold text-[13px] mb-1">AI Analysis</h3>
+                <p class="text-[11px] text-gray-400">Get scores & fixes</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="bg-[#111827] border border-[#1f2937] p-4 rounded-xl hover:border-[#6a5acd]/50 transition">
+                <div class="bg-[#1a1f33] w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-gray-300 mb-3 border border-[#2d3748]">3</div>
+                <h3 class="font-semibold text-[13px] mb-1">Match Jobs</h3>
+                <p class="text-[11px] text-gray-400">Find top roles</p>
+            </div>
+            <!-- Step 4 -->
+            <div class="bg-[#111827] border border-[#1f2937] p-4 rounded-xl hover:border-[#6a5acd]/50 transition">
+                <div class="bg-[#1a1f33] w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-gray-300 mb-3 border border-[#2d3748]">4</div>
+                <h3 class="font-semibold text-[13px] mb-1">Mock Interview</h3>
+                <p class="text-[11px] text-gray-400">Practice with AI</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

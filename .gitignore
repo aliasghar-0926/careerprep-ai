@@ -1,0 +1,13 @@
+# Python / FastAPI (Backend)
+__pycache__/
+*.pyc
+*.db
+.env
+venv/
+env/
+
+# Frontend (Agar koi node_modules ya build folder ho)
+node_modules/
+dist/
+build/
+

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep AI - Skills Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; }
+        input[type="email"], input[type="password"], input[type="text"] {
+            background-color: #0a0f1c !important;
+            color: white !important;
+        }
+        
+        /* POPUP CSS */
+        #custom-alert {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        #custom-alert.show { display: flex; }
+        .alert-card {
+            background: #111827;
+            border: 1px solid #3a2f8a;
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.2s ease-out;
+            text-align: center;
+            color: white;
+        }
+        #custom-alert.show .alert-card { transform: scale(1); }
+        .alert-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #6a5acd, transparent);
+        }
+        .alert-icon-box {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: rgba(106, 90, 205, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        .alert-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .alert-message { font-size: 14px; color: #9ca3af; margin-bottom: 24px; }
+        .alert-btn {
+            width: 100%;
+            background: #6a5acd;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .alert-btn:hover { background: #5a4bbd; }
+    </style>
+</head>
+<body class="text-white h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#111827] border-r border-[#1f2937] flex flex-col justify-between hidden md:flex h-full shrink-0">
+        <div>
+            <div class="flex items-center gap-2 p-6">
+                <div class="bg-[#6a5acd] text-white font-bold rounded-md w-8 h-8 flex items-center justify-center shadow-lg">C</div>
+                <span class="font-bold text-sm tracking-wide text-white">CareerPrep AI</span>
+            </div>
+            <nav class="flex flex-col gap-1 px-4">
+                <a href="dashboard.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Dashboard</a>
+                <a href="analysis.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> CV Analysis</a>
+                <a href="skills.html" class="bg-[#1f2937] text-white px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#6a5acd]"></span> Skills Profile</a>
+                <a href="jobs.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Job Matches</a>
+                <a href="interview.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Mock Interview</a>
+                <a href="history.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Interview History</a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-[#1f2937]">
+            <button onclick="logout()" class="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-[#1f2937] transition text-left">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#6a5acd] to-[#8b7df5] flex items-center justify-center text-xs font-bold text-white shadow-md" id="user-initials">U</div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-semibold text-white truncate" id="sidebar-username">User</p>
+                    <p class="text-xs text-gray-500">Log out</p>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-8">
+        <header class="mb-8 flex justify-between items-center bg-[#111827] border border-[#1f2937] p-6 rounded-2xl">
+            <div>
+                <h1 class="text-2xl font-bold mb-1">Skills Profile</h1>
+                <p class="text-gray-400 text-sm">Manage your skills to get accurate job matches.</p>
+            </div>
+            <div class="flex gap-3">
+                <a href="jobs.html" class="bg-[#1f2937] hover:bg-[#2d3748] border border-[#3a2f8a] text-white px-4 py-2.5 rounded-lg text-sm font-bold transition">View Jobs</a>
+                <button id="saveBtn" class="bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-6 py-2.5 rounded-lg text-sm font-bold transition shadow-lg">Save Changes</button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="bg-gradient-to-br from-[#2a2360] to-[#1a1f33] border border-[#3a2f8a] p-6 rounded-2xl flex items-center justify-between">
+                <div><p class="text-gray-300 text-sm font-medium mb-1">Total Skills</p><div class="flex items-baseline gap-2"><span class="text-4xl font-bold text-white" id="total-skills">0</span><span class="text-gray-400 text-sm">/ 15 max</span></div></div>
+                <div class="w-16 h-16 rounded-full bg-[#6a5acd]/20 flex items-center justify-center text-3xl">⚡</div>
+            </div>
+            <div class="bg-[#111827] border border-[#1f2937] p-6 rounded-2xl flex flex-col justify-center">
+                <div class="flex justify-between items-center mb-2"><p class="text-gray-400 text-sm font-medium">Profile Completeness</p><span class="text-sm font-bold text-green-400" id="strength-percentage">0%</span></div>
+                <div class="w-full bg-[#0a0f1c] rounded-full h-2.5 mb-2"><div id="strength-bar" class="bg-gradient-to-r from-green-500 to-green-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-6">
+                    <div class="flex gap-3 mb-6">
+                        <input type="text" id="new-skill-input" placeholder="Type a new skill..." class="flex-1 bg-[#0a0f1c] border border-[#1f2937] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#6a5acd] transition">
+                        <button id="add-skill-btn" class="bg-[#6a5acd] hover:bg-[#5a4bbd] px-6 py-3 rounded-xl text-sm font-bold transition">Add</button>
+                    </div>
+                    <div id="skills-container" class="flex flex-wrap gap-2.5"></div>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-6">
+                    <h2 class="text-lg font-bold mb-1">Suggested Roles</h2>
+                    <p class="text-xs text-gray-400 mb-5 border-b border-[#1f2937] pb-3">Based on your skills:</p>
+                    <div id="suggested-jobs" class="space-y-3">
+                        <div id="loader" class="flex justify-center py-6 hidden"><div class="w-8 h-8 border-4 border-[#6a5acd] border-t-transparent rounded-full animate-spin"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- POPUP HTML DIRECT INSIDE -->
+    <div id="custom-alert">
+        <div class="alert-card">
+            <div class="alert-icon-box" id="alert-icon">ℹ️</div>
+            <h3 class="alert-title" id="alert-title">Notice</h3>
+            <p class="alert-message" id="alert-message">Message here.</p>
+            <button class="alert-btn" onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- POPUP FUNCTIONS ---
+        function showAlert(message, type = 'info') {
+            const alertBox = document.getElementById('custom-alert');
+            const icon = document.getElementById('alert-icon');
+            const title = document.getElementById('alert-title');
+            const msg = document.getElementById('alert-message');
+
+            if (type === 'error') {
+                icon.innerText = '❌'; title.innerText = 'Error'; title.style.color = '#f87171';
+            } else if (type === 'success') {
+                icon.innerText = '✅'; title.innerText = 'Success'; title.style.color = '#4ade80';
+            } else {
+                icon.innerText = 'ℹ️'; title.innerText = 'Notice'; title.style.color = '#ffffff';
+            }
+            msg.innerText = message;
+            alertBox.classList.add('show');
+        }
+
+        function closeAlert() {
+            document.getElementById('custom-alert').classList.remove('show');
+        }
+
+        // --- SKILLS LOGIC ---
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) { 
+            document.getElementById('sidebar-username').innerText = user.name; 
+            document.getElementById('user-initials').innerText = user.name.substring(0, 2).toUpperCase(); 
+        }
+
+        let analysisData = JSON.parse(localStorage.getItem('cv_analysis')) || {};
+        let cvSkills = analysisData.extractedSkills ? [...new Set(analysisData.extractedSkills)].slice(0, 15) : [];
+
+        const skillsContainer = document.getElementById('skills-container');
+        const totalSkillsEl = document.getElementById('total-skills');
+        const strengthPercentageEl = document.getElementById('strength-percentage');
+        const strengthBar = document.getElementById('strength-bar');
+        const suggestedJobsContainer = document.getElementById('suggested-jobs');
+        const newSkillInput = document.getElementById('new-skill-input');
+        const loader = document.getElementById('loader');
+
+        function renderSkills() {
+            skillsContainer.innerHTML = '';
+            if (cvSkills.length > 0) {
+                cvSkills.forEach((skill, index) => {
+                    skillsContainer.innerHTML += `<div class="group flex items-center gap-2 text-sm bg-[#6a5acd]/10 text-[#8b7df5] px-4 py-2 rounded-xl border border-[#6a5acd]/20 transition hover:bg-[#6a5acd]/20">${skill}<button onclick="removeSkill(${index})" class="w-4 h-4 flex items-center justify-center rounded-full bg-[#6a5acd]/20 text-gray-400 hover:text-red-400 hover:bg-red-500/20 transition">×</button></div>`;
+                });
+            } else { skillsContainer.innerHTML = `<p class="text-gray-500 text-sm">No skills found.</p>`; }
+            totalSkillsEl.innerText = cvSkills.length;
+            const percentage = Math.min(100, Math.round((cvSkills.length / 15) * 100));
+            strengthPercentageEl.innerText = `${percentage}%`;
+            strengthBar.style.width = `${percentage}%`;
+        }
+
+        document.getElementById('add-skill-btn').addEventListener('click', () => {
+            const skill = newSkillInput.value.trim();
+            if (!skill) return;
+            if (cvSkills.length >= 15) {
+                showAlert("You can only add up to 15 skills.", "error");
+                return;
+            }
+            if (!cvSkills.includes(skill)) { cvSkills.push(skill); newSkillInput.value = ''; renderSkills(); }
+        });
+
+        window.removeSkill = function(index) { cvSkills.splice(index, 1); renderSkills(); }
+
+        async function fetchSuggestedJobs() {
+            Array.from(suggestedJobsContainer.children).forEach(child => { if (child.id !== 'loader') child.remove(); });
+            if (cvSkills.length === 0) { suggestedJobsContainer.innerHTML = `<p class="text-gray-500 text-sm text-center py-4">Add skills to see suggestions.</p>`; return; }
+            if(loader) loader.classList.remove('hidden');
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/generate-jobs', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ skills: cvSkills })
+                });
+                const data = await response.json();
+                if(loader) loader.classList.add('hidden');
+
+                if (response.ok) {
+                    analysisData.generatedJobs = data.jobs; 
+                    localStorage.setItem('cv_analysis', JSON.stringify(analysisData));
+                    data.jobs.forEach(job => {
+                        suggestedJobsContainer.innerHTML += `<div class="bg-[#0a0f1c] border border-[#1f2937] p-4 rounded-xl flex items-center justify-between group hover:border-[#6a5acd]/50 transition"><div><p class="text-sm font-medium text-white">${job.title}</p><p class="text-[11px] text-gray-400">${job.company}</p></div><a href="jobs.html" class="text-xs bg-[#1f2937] group-hover:bg-[#6a5acd] text-white px-3 py-1.5 rounded-lg transition">View</a></div>`;
+                    });
+                } else { suggestedJobsContainer.innerHTML += `<p class="text-red-400 text-sm">Failed to load jobs.</p>`; }
+            } catch (err) {
+                if(loader) loader.classList.add('hidden');
+                suggestedJobsContainer.innerHTML += `<p class="text-red-400 text-sm">Backend error.</p>`;
+            }
+        }
+
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            analysisData.extractedSkills = cvSkills;
+            localStorage.setItem('cv_analysis', JSON.stringify(analysisData));
+            showAlert("Skills saved successfully! Updating jobs...", "success");
+            fetchSuggestedJobs();
+        });
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        renderSkills();
+        fetchSuggestedJobs();
+    </script>
+</body>
+</html>

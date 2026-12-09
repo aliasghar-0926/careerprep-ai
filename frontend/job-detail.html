@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep AI - Job Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; }</style>
+</head>
+<body class="text-white h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#111827] border-r border-[#1f2937] flex flex-col justify-between hidden md:flex h-full shrink-0">
+        <div>
+            <div class="flex items-center gap-2 p-6">
+                <div class="bg-[#6a5acd] text-white font-bold rounded-md w-8 h-8 flex items-center justify-center shadow-lg">C</div>
+                <span class="font-bold text-sm tracking-wide text-white">CareerPrep AI</span>
+            </div>
+            <nav class="flex flex-col gap-1 px-4">
+                <a href="dashboard.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Dashboard</a>
+                <a href="analysis.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> CV Analysis</a>
+                <a href="skills.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Skills Profile</a>
+                <a href="jobs.html" class="bg-[#1f2937] text-white px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#6a5acd]"></span> Job Matches</a>
+                <a href="interview.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Mock Interview</a>
+                <a href="history.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Interview History</a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-[#1f2937]">
+            <a href="#" class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#1f2937] transition">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#6a5acd] to-[#8b7df5] flex items-center justify-center text-xs font-bold text-white shadow-md" id="user-initials">U</div>
+                <div class="overflow-hidden"><p class="text-sm font-semibold text-white truncate" id="sidebar-username">User</p><p class="text-xs text-gray-500">Student</p></div>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto p-8">
+        <a href="jobs.html" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white mb-6 transition">← Back to Jobs</a>
+
+        <!-- Job Header -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6 mb-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-xl bg-[#1f2937] flex items-center justify-center text-2xl font-bold text-gray-300" id="job-logo">L</div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white mb-1" id="job-title">Loading...</h1>
+                        <p class="text-gray-400 text-sm" id="job-company-info">Company • Type</p>
+                        <div class="flex gap-2 mt-2">
+                            <span class="text-[11px] bg-[#0a0f1c] text-gray-400 px-2 py-1 rounded border border-[#1f2937]">Posted Recently</span>
+                            <span class="text-[11px] px-2 py-1 rounded border font-semibold bg-green-900/30 text-green-400 border-green-800" id="job-match-badge">0% Match</span>
+                        </div>
+                    </div>
+                </div>
+                <button id="prepare-interview-btn" class="w-full md:w-auto bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-8 py-3 rounded-md text-sm font-bold transition shadow-lg">
+                    Prepare Mock Interview
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Side: Description -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6">
+                    <h2 class="text-lg font-bold mb-4">Job Description</h2>
+                    <p class="text-sm text-gray-300 leading-relaxed mb-6" id="job-description">Description loading...</p>
+                    
+                    <h3 class="font-semibold mb-3">Responsibilities:</h3>
+                    <ul class="space-y-2 mb-6" id="job-responsibilities"></ul>
+
+                    <h3 class="font-semibold mb-3">Requirements:</h3>
+                    <ul class="space-y-2" id="job-requirements"></ul>
+                </div>
+            </div>
+
+            <!-- Right Side: Analysis -->
+            <div class="space-y-6">
+                <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6">
+                    <h3 class="text-base font-bold mb-4">Match Analysis</h3>
+                    <div class="space-y-6">
+                        <!-- Skills Match -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-2"><span class="text-gray-400">Skills Match</span><span class="font-bold text-green-400" id="skills-match-text">0%</span></div>
+                            <div class="w-full bg-[#1f2937] rounded-full h-1.5 mb-2"><div class="bg-green-500 h-1.5 rounded-full" id="skills-match-bar" style="width: 0%"></div></div>
+                            <p class="text-[11px] text-gray-400 leading-relaxed" id="skills-match-desc">Matching your skills...</p>
+                        </div>
+                        <!-- Experience Match -->
+                        <div>
+                            <div class="flex justify-between text-xs mb-2"><span class="text-gray-400">Experience Match</span><span class="font-bold text-green-400" id="exp-match-text">0%</span></div>
+                            <div class="w-full bg-[#1f2937] rounded-full h-1.5 mb-2"><div class="bg-green-500 h-1.5 rounded-full" id="exp-match-bar" style="width: 0%"></div></div>
+                            <p class="text-[11px] text-gray-400 leading-relaxed" id="exp-match-desc">Analyzing your experience...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6">
+                    <h3 class="text-base font-bold mb-3">Required Skills</h3>
+                    <div class="flex flex-wrap gap-2" id="job-tags"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('sidebar-username').innerText = user.name;
+            document.getElementById('user-initials').innerText = user.name.substring(0, 2).toUpperCase();
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobId = parseInt(urlParams.get('id'));
+
+        const analysisData = JSON.parse(localStorage.getItem('cv_analysis')) || {};
+        const userSkills = analysisData.extractedSkills || [];
+        const allJobs = analysisData.generatedJobs || [];
+
+        const job = allJobs.find(j => j.id === jobId) || allJobs[0];
+
+        if (job) {
+            document.getElementById('job-logo').innerText = job.logo || job.title[0];
+            document.getElementById('job-title').innerText = job.title;
+            document.getElementById('job-company-info').innerText = `${job.company} • ${job.type}`;
+            
+            const matchBadge = document.getElementById('job-match-badge');
+            matchBadge.innerText = `${job.match}% Match`;
+            
+            // Badge Color based on match
+            if (job.match >= 80) {
+                matchBadge.className = "text-[11px] px-2 py-1 rounded border font-semibold bg-green-900/30 text-green-400 border-green-800";
+            } else if (job.match >= 50) {
+                matchBadge.className = "text-[11px] px-2 py-1 rounded border font-semibold bg-yellow-900/30 text-yellow-400 border-yellow-800";
+            } else {
+                matchBadge.className = "text-[11px] px-2 py-1 rounded border font-semibold bg-red-900/30 text-red-400 border-red-800";
+            }
+
+            document.getElementById('job-description').innerText = job.description || `We are looking for a skilled ${job.title} to join our team at ${job.company}. You will be working on challenging projects and collaborating with cross-functional teams.`;
+
+            const respList = document.getElementById('job-responsibilities');
+            const responsibilities = job.responsibilities || [
+                "Develop and maintain high-quality software solutions",
+                "Collaborate with cross-functional teams to define and ship new features",
+                "Identify and correct bottlenecks and fix bugs",
+                "Help maintain code quality, organization, and automatization"
+            ];
+            responsibilities.forEach(item => respList.innerHTML += `<li class="flex gap-2 text-sm text-gray-400"><span class="text-[#6a5acd]">•</span> ${item}</li>`);
+
+            const reqList = document.getElementById('job-requirements');
+            const requirements = job.requirements || [
+                `Proven experience as a ${job.title} or similar role`,
+                "Strong understanding of modern development frameworks",
+                "Excellent problem-solving skills",
+                "Ability to work independently and in a team"
+            ];
+            requirements.forEach(item => reqList.innerHTML += `<li class="flex gap-2 text-sm text-gray-400"><span class="text-[#6a5acd]">•</span> ${item}</li>`);
+
+            const tagsContainer = document.getElementById('job-tags');
+            const jobTags = job.tags || ["Communication", "Teamwork", "Problem Solving"];
+            jobTags.forEach(tag => tagsContainer.innerHTML += `<span class="text-xs bg-[#0a0f1c] text-gray-300 px-3 py-1.5 rounded-md border border-[#1f2937]">${tag}</span>`);
+
+            // --- Skills Match Calculation ---
+            let matchedSkills = [];
+            let missingSkills = [];
+            const lowerUserSkills = userSkills.map(s => s.toLowerCase());
+            
+            jobTags.forEach(tag => {
+                if (lowerUserSkills.some(s => tag.toLowerCase().includes(s) || s.includes(tag.toLowerCase()))) {
+                    matchedSkills.push(tag);
+                } else {
+                    missingSkills.push(tag);
+                }
+            });
+
+            let skillsMatchPercent = jobTags.length > 0 ? Math.round((matchedSkills.length / jobTags.length) * 100) : 0;
+            
+            document.getElementById('skills-match-text').innerText = `${skillsMatchPercent}%`;
+            document.getElementById('skills-match-bar').style.width = `${skillsMatchPercent}%`;
+            
+            const skillBar = document.getElementById('skills-match-bar');
+            if (skillsMatchPercent >= 80) skillBar.className = "bg-green-500 h-1.5 rounded-full";
+            else if (skillsMatchPercent >= 50) skillBar.className = "bg-yellow-500 h-1.5 rounded-full";
+            else skillBar.className = "bg-red-500 h-1.5 rounded-full";
+
+            if (matchedSkills.length > 0) {
+                document.getElementById('skills-match-desc').innerHTML = `<span class="text-green-400">Matched:</span> ${matchedSkills.join(", ")}. <br><span class="text-red-400">Missing:</span> ${missingSkills.length > 0 ? missingSkills.join(", ") : "None"}`;
+            } else {
+                document.getElementById('skills-match-desc').innerText = "Your skills don't match this role. Consider adding relevant skills.";
+            }
+
+            // --- Experience Match Calculation (AI Analysis) ---
+            let expMatchPercent = 0;
+            let expDescription = job.experience_analysis || "";
+
+            if (skillsMatchPercent >= 80) {
+                expMatchPercent = 85;
+                if (!expDescription) expDescription = "Your CV mentions projects and skills that align strongly with this role's requirements.";
+            } else if (skillsMatchPercent >= 50) {
+                expMatchPercent = 60;
+                if (!expDescription) expDescription = "Your CV has some relevant skills for this role, but you might need to highlight more related projects.";
+            } else {
+                expMatchPercent = 30;
+                if (!expDescription) expDescription = "Your CV does not show much experience related to this job's requirements. Consider upskilling.";
+            }
+
+            document.getElementById('exp-match-text').innerText = `${expMatchPercent}%`;
+            document.getElementById('exp-match-bar').style.width = `${expMatchPercent}%`;
+
+            const expBar = document.getElementById('exp-match-bar');
+            if (expMatchPercent >= 80) expBar.className = "bg-green-500 h-1.5 rounded-full";
+            else if (expMatchPercent >= 50) expBar.className = "bg-yellow-500 h-1.5 rounded-full";
+            else expBar.className = "bg-red-500 h-1.5 rounded-full";
+
+            document.getElementById('exp-match-desc').innerText = expDescription;
+        }
+                    // Button Click Logic
+            document.getElementById('prepare-interview-btn').addEventListener('click', () => {
+                // Job ka title localStorage mein save karein taake interview page par role mein aaye
+                localStorage.setItem('target_interview_role', job.title);
+                // User ko Interview page par bhej dein
+                window.location.href = 'interview.html';
+            });
+    </script>
+</body>
+</html>

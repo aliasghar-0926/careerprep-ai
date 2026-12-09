@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep AI - Interview Scorecard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; }
+    </style>
+</head>
+<body class="text-white h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#111827] border-r border-[#1f2937] flex flex-col justify-between hidden md:flex h-full">
+        <div>
+            <div class="flex items-center gap-2 p-6">
+                <div class="bg-[#6a5acd] text-white font-bold rounded-md w-8 h-8 flex items-center justify-center shadow-lg">C</div>
+                <span class="font-bold text-sm tracking-wide text-white">CareerPrep AI</span>
+            </div>
+            <nav class="flex flex-col gap-1 px-4">
+                <a href="dashboard.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Dashboard
+                </a>
+                
+                <a href="analysis.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> CV Analysis
+                </a>
+                <a href="skills.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Skills Profile
+                </a>
+                <a href="jobs.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Job Matches
+                </a>
+                <a href="interview.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Mock Interview
+                </a>
+                <a href="history.html" class="bg-[#1f2937] text-white px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-[#6a5acd]"></span> Interview History
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-[#1f2937]">
+            <a href="#" class="flex items-center gap-3 p-2 rounded-lg hover:bg-[#1f2937] transition">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#6a5acd] to-[#8b7df5] flex items-center justify-center text-xs font-bold text-white shadow-md" id="user-initials">U</div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-semibold text-white truncate" id="sidebar-username">User</p>
+                    <p class="text-xs text-gray-500">Student</p>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto p-8">
+        <header class="mb-8 flex justify-between items-end">
+            <div>
+                <h1 class="text-2xl font-bold mb-1">Interview Scorecard</h1>
+                <p class="text-gray-400 text-sm">Software Engineer • May 10, 2024</p>
+            </div>
+            <a href="history.html" class="border border-[#1f2937] hover:bg-[#1f2937] text-white px-5 py-2 rounded-md text-sm font-semibold transition">
+                Back to History
+            </a>
+        </header>
+
+        <!-- Top Stats Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Circular Score -->
+            <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6 flex flex-col items-center justify-center">
+                <p class="text-gray-400 text-sm mb-4">Overall Score</p>
+                <div class="relative w-32 h-32 flex items-center justify-center">
+                    <!-- SVG Circle -->
+                    <svg class="w-full h-full transform -rotate-90">
+                        <circle cx="64" cy="64" r="56" stroke="#1f2937" stroke-width="8" fill="transparent" />
+                        <!-- Progress Circle (78%) - stroke-dasharray is circumference (2*pi*56 = 351.8) -->
+                        <circle cx="64" cy="64" r="56" stroke="#8b7df5" stroke-width="8" fill="transparent" stroke-dasharray="351.8" stroke-dashoffset="77.4" stroke-linecap="round" />
+                    </svg>
+                    <div class="absolute text-center">
+                        <span class="text-4xl font-bold text-white">78</span>
+                        <span class="text-gray-500 text-xs block">/ 100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success Chance -->
+            <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6 flex flex-col justify-center">
+                <p class="text-gray-400 text-sm mb-2">Success Chance</p>
+                <h3 class="text-4xl font-bold text-green-400 mb-2">72%</h3>
+                <p class="text-xs text-gray-500">Based on your answers and industry standards.</p>
+            </div>
+
+            <!-- Skill Breakdown -->
+            <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6">
+                <p class="text-gray-400 text-sm mb-4">Skill Breakdown</p>
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1"><span class="text-gray-300">Communication</span><span class="font-bold text-green-400">85%</span></div>
+                        <div class="w-full bg-[#1f2937] rounded-full h-1.5"><div class="bg-green-500 h-1.5 rounded-full" style="width: 85%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1"><span class="text-gray-300">Technical Knowledge</span><span class="font-bold text-yellow-400">68%</span></div>
+                        <div class="w-full bg-[#1f2937] rounded-full h-1.5"><div class="bg-yellow-500 h-1.5 rounded-full" style="width: 68%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1"><span class="text-gray-300">Problem Solving</span><span class="font-bold text-green-400">80%</span></div>
+                        <div class="w-full bg-[#1f2937] rounded-full h-1.5"><div class="bg-green-500 h-1.5 rounded-full" style="width: 80%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strengths & Weaknesses -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6">
+                <h3 class="text-base font-bold mb-4 text-green-400 flex items-center gap-2">
+                    <span class="text-xl">✓</span> Strengths
+                </h3>
+                <ul class="space-y-4">
+                    <li class="flex gap-3 text-sm text-gray-300"><span class="text-green-500 mt-0.5">•</span> Great understanding of React lifecycles and state management.</li>
+                    <li class="flex gap-3 text-sm text-gray-300"><span class="text-green-500 mt-0.5">•</span> Clear and structured communication style.</li>
+                    <li class="flex gap-3 text-sm text-gray-300"><span class="text-green-500 mt-0.5">•</span> Good use of real-world examples.</li>
+                </ul>
+            </div>
+
+            <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6">
+                <h3 class="text-base font-bold mb-4 text-red-400 flex items-center gap-2">
+                    <span class="text-xl">✗</span> Areas for Improvement
+                </h3>
+                <ul class="space-y-4">
+                    <li class="flex gap-3 text-sm text-gray-300"><span class="text-red-500 mt-0.5">•</span> Could improve knowledge of database indexing.</li>
+                    <li class="flex gap-3 text-sm text-gray-300"><span class="text-red-500 mt-0.5">•</span> Need to be more concise when answering behavioral questions.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-end gap-4 border-t border-[#1f2937] pt-6">
+            <a href="dashboard.html" class="px-6 py-2.5 rounded-md text-sm font-semibold text-gray-400 hover:text-white transition">
+                Back to Dashboard
+            </a>
+            <a href="interview.html" class="bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-8 py-2.5 rounded-md text-sm font-bold transition shadow-lg hover:shadow-[#6a5acd]/50">
+                Try Again
+            </a>
+        </div>
+
+    </main>
+
+        <script>
+        // 1. User Info
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('sidebar-username').innerText = user.name;
+            const parts = user.name.split(" ");
+            document.getElementById('user-initials').innerText = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : user.name.substring(0, 2).toUpperCase();
+        }
+
+        // 2. Data uthana
+        const scoreData = JSON.parse(localStorage.getItem('latest_scorecard'));
+
+        if (scoreData) {
+            // Overall Score
+            document.querySelector('.text-4xl.font-bold.text-white').innerText = scoreData.overallScore;
+            
+            // SVG Circle Progress (78% wala logic)
+            const circle = document.querySelector('svg circle:nth-child(2)');
+            const circumference = 351.8;
+            const offset = circumference - (scoreData.overallScore / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+
+            // Success Chance (Overall score + 5%)
+            document.querySelector('.text-4xl.font-bold.text-green-400').innerText = Math.min(100, scoreData.overallScore + 5) + "%";
+
+            // Skill Breakdown bars
+            const bars = document.querySelectorAll('.space-y-3 .bg-green-500, .space-y-3 .bg-yellow-500');
+            const scores = [scoreData.communicationScore, scoreData.technicalScore, scoreData.problemSolvingScore];
+            
+            bars.forEach((bar, index) => {
+                if (scores[index]) {
+                    bar.style.width = `${scores[index]}%`;
+                    // Text update
+                    const textEl = bar.parentElement.previousElementSibling.querySelector('span:last-child');
+                    textEl.innerText = `${scores[index]}%`;
+                    // Color change
+                    if (scores[index] >= 80) {
+                        bar.className = 'bg-green-500 h-1.5 rounded-full';
+                        textEl.className = 'font-bold text-green-400';
+                    } else if (scores[index] >= 60) {
+                        bar.className = 'bg-yellow-500 h-1.5 rounded-full';
+                        textEl.className = 'font-bold text-yellow-400';
+                    } else {
+                        bar.className = 'bg-red-500 h-1.5 rounded-full';
+                        textEl.className = 'font-bold text-red-400';
+                    }
+                }
+            });
+
+            // Strengths List
+            const strengthsList = document.querySelector('.text-green-400.flex.items-center.gap-2 + ul') || document.querySelectorAll('ul')[0];
+            if (strengthsList && scoreData.strengths) {
+                strengthsList.innerHTML = '';
+                scoreData.strengths.forEach(s => {
+                    strengthsList.innerHTML += `<li class="flex gap-3 text-sm text-gray-300"><span class="text-green-500 mt-0.5">•</span> ${s}</li>`;
+                });
+            }
+
+            // Improvements List
+            const improvementsList = document.querySelectorAll('ul')[1];
+            if (improvementsList && scoreData.improvements) {
+                improvementsList.innerHTML = '';
+                scoreData.improvements.forEach(s => {
+                    improvementsList.innerHTML += `<li class="flex gap-3 text-sm text-gray-300"><span class="text-red-500 mt-0.5">•</span> ${s}</li>`;
+                });
+            }
+
+        } else {
+            // Agar data nahi hai to default dikhayein
+            document.querySelector('.text-4xl.font-bold.text-white').innerText = "--";
+        }
+    </script>
+</body>
+</html>

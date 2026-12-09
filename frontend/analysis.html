@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep AI - CV Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; }
+        input[type="email"], input[type="password"], input[type="text"] {
+            background-color: #0a0f1c !important;
+            color: white !important;
+        }
+        
+        /* POPUP CSS */
+        #custom-alert {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        #custom-alert.show { display: flex; }
+        .alert-card {
+            background: #111827;
+            border: 1px solid #3a2f8a;
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.2s ease-out;
+            text-align: center;
+            color: white;
+        }
+        #custom-alert.show .alert-card { transform: scale(1); }
+        .alert-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #6a5acd, transparent);
+        }
+        .alert-icon-box {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: rgba(106, 90, 205, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        .alert-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .alert-message { font-size: 14px; color: #9ca3af; margin-bottom: 24px; }
+        .alert-btn {
+            width: 100%;
+            background: #6a5acd;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .alert-btn:hover { background: #5a4bbd; }
+    </style>
+</head>
+<body class="text-white h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#111827] border-r border-[#1f2937] flex flex-col justify-between hidden md:flex h-full shrink-0">
+        <div>
+            <div class="flex items-center gap-2 p-6">
+                <div class="bg-[#6a5acd] text-white font-bold rounded-md w-8 h-8 flex items-center justify-center shadow-lg">C</div>
+                <span class="font-bold text-sm tracking-wide text-white">CareerPrep AI</span>
+            </div>
+            <nav class="flex flex-col gap-1 px-4">
+                <a href="dashboard.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Dashboard
+                </a>
+                <a href="analysis.html" class="bg-[#1f2937] text-white px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-[#6a5acd]"></span> CV Analysis
+                </a>
+                <a href="skills.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Skills Profile
+                </a>
+                <a href="jobs.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Job Matches
+                </a>
+                <a href="interview.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Mock Interview
+                </a>
+                <a href="history.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition">
+                    <span class="w-2 h-2 rounded-full bg-gray-600"></span> Interview History
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-[#1f2937]">
+            <button onclick="logout()" class="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-[#1f2937] transition text-left">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#6a5acd] to-[#8b7df5] flex items-center justify-center text-xs font-bold text-white shadow-md" id="user-initials">U</div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-semibold text-white truncate" id="sidebar-username">User</p>
+                    <p class="text-xs text-gray-500">Log out</p>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto p-8">
+        
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="flex flex-col items-center justify-center h-full">
+            <div class="w-12 h-12 border-4 border-[#1f2937] border-t-[#6a5acd] rounded-full animate-spin mb-4"></div>
+            <h2 class="text-xl font-bold">Loading Analysis...</h2>
+            <p class="text-gray-400 mt-2">Please wait a moment.</p>
+        </div>
+
+        <!-- Main Analysis Content -->
+        <div id="analysis-content" class="hidden">
+            <header class="mb-8 flex justify-between items-end">
+                <div>
+                    <h1 class="text-2xl font-bold mb-1">CV Analysis</h1>
+                    <p class="text-gray-400 text-sm">Detailed AI breakdown of your resume</p>
+                </div>
+                <a href="skills.html" class="bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-6 py-2.5 rounded-lg text-sm font-bold transition shadow-lg shadow-[#6a5acd]/20">
+                    Check Skills Profile
+                </a>
+            </header>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="bg-[#111827] border border-[#1f2937] p-5 rounded-2xl flex flex-col justify-between">
+                    <p class="text-gray-400 text-xs font-medium uppercase tracking-wider mb-2">Overall Score</p>
+                    <div class="flex items-baseline gap-1"><span class="text-4xl font-bold text-white" id="score-overall">--</span><span class="text-gray-500 text-sm">/100</span></div>
+                </div>
+                <div class="bg-[#111827] border border-[#1f2937] p-5 rounded-2xl flex flex-col justify-between">
+                    <p class="text-gray-400 text-xs font-medium uppercase tracking-wider mb-2">Formatting</p>
+                    <div class="flex items-baseline gap-1"><span class="text-4xl font-bold text-green-400" id="score-format">--</span><span class="text-gray-500 text-sm">%</span></div>
+                </div>
+                <div class="bg-[#111827] border border-[#1f2937] p-5 rounded-2xl flex flex-col justify-between">
+                    <p class="text-gray-400 text-xs font-medium uppercase tracking-wider mb-2">Keywords</p>
+                    <div class="flex items-baseline gap-1"><span class="text-4xl font-bold text-[#8b7df5]" id="score-keywords">--</span><span class="text-gray-500 text-sm">%</span></div>
+                </div>
+                <div class="bg-[#111827] border border-[#1f2937] p-5 rounded-2xl flex flex-col justify-between">
+                    <p class="text-gray-400 text-xs font-medium uppercase tracking-wider mb-2">Impact</p>
+                    <div class="flex items-baseline gap-1"><span class="text-4xl font-bold text-yellow-400" id="score-impact">--</span><span class="text-gray-500 text-sm">%</span></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-1 h-full bg-[#6a5acd]"></div>
+                        <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><span class="text-[#8b7df5]">✨</span> Next Steps to Improve</h3>
+                        <ul class="space-y-4" id="next-steps-list"></ul>
+                    </div>
+
+                    <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-6">
+                        <h3 class="text-lg font-bold mb-4">AI Suggestions & Fixes</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="suggestions-list"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-[#111827] border border-[#1f2937] rounded-2xl p-6">
+                        <h3 class="text-base font-bold mb-4">Keyword Match</h3>
+                        <div class="mb-6">
+                            <p class="text-xs text-green-400 font-semibold mb-2 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400"></span> Found (<span id="found-count">0</span>)</p>
+                            <div class="flex flex-wrap gap-2" id="found-keywords"></div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-red-400 font-semibold mb-2 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-400"></span> Missing (<span id="missing-count">0</span>)</p>
+                            <div class="flex flex-wrap gap-2" id="missing-keywords"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-[#2a2360] to-[#1a1f33] border border-[#3a2f8a] rounded-2xl p-6 text-center">
+                        <div class="text-3xl mb-3">💡</div>
+                        <h3 class="font-bold text-sm text-white mb-2">AI Extracted Skills</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-4">We found <span id="skills-count" class="font-bold text-white">0</span> skills in your CV. Review them and save to get accurate job matches.</p>
+                        <a href="skills.html" class="block w-full bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-4 py-2.5 rounded-lg text-sm font-bold transition">Review & Save Skills</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- POPUP HTML DIRECT INSIDE -->
+    <div id="custom-alert">
+        <div class="alert-card">
+            <div class="alert-icon-box" id="alert-icon">ℹ️</div>
+            <h3 class="alert-title" id="alert-title">Notice</h3>
+            <p class="alert-message" id="alert-message">Message here.</p>
+            <button class="alert-btn" onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- POPUP FUNCTIONS ---
+        function showAlert(message, type = 'info') {
+            const alertBox = document.getElementById('custom-alert');
+            const icon = document.getElementById('alert-icon');
+            const title = document.getElementById('alert-title');
+            const msg = document.getElementById('alert-message');
+
+            if (type === 'error') {
+                icon.innerText = '❌'; title.innerText = 'Error'; title.style.color = '#f87171';
+            } else if (type === 'success') {
+                icon.innerText = '✅'; title.innerText = 'Success'; title.style.color = '#4ade80';
+            } else {
+                icon.innerText = 'ℹ️'; title.innerText = 'Notice'; title.style.color = '#ffffff';
+            }
+            msg.innerText = message;
+            alertBox.classList.add('show');
+        }
+
+        function closeAlert() {
+            document.getElementById('custom-alert').classList.remove('show');
+        }
+
+        // --- ANALYSIS LOGIC ---
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+            document.getElementById('sidebar-username').innerText = user.name;
+            const parts = user.name.split(" ");
+            document.getElementById('user-initials').innerText = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : user.name.substring(0, 2).toUpperCase();
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const dataStr = localStorage.getItem('cv_analysis');
+            
+            if (!dataStr) {
+                showAlert("No analysis found. Please upload a CV first.", "error");
+                setTimeout(() => { window.location.href = "dashboard.html"; }, 1500);
+                return;
+            }
+
+            const data = JSON.parse(dataStr);
+
+            document.getElementById('score-overall').innerText = data.overallScore || "0";
+            document.getElementById('score-format').innerText = data.formattingScore || "0";
+            document.getElementById('score-keywords').innerText = data.keywordsScore || "0";
+            document.getElementById('score-impact').innerText = data.impactScore || "0";
+
+            const nextStepsList = document.getElementById('next-steps-list');
+            if (data.actionableSteps && data.actionableSteps.length > 0) {
+                data.actionableSteps.forEach((step, i) => {
+                    nextStepsList.innerHTML += `
+                        <li class="flex items-start gap-4 p-3 rounded-xl hover:bg-[#0a0f1c] transition">
+                            <span class="flex items-center justify-center w-7 h-7 rounded-full bg-[#6a5acd]/20 text-[#8b7df5] text-sm font-bold shrink-0">${i + 1}</span>
+                            <span class="text-gray-300 text-sm mt-1">${step}</span>
+                        </li>
+                    `;
+                });
+            } else {
+                nextStepsList.innerHTML = `<p class="text-gray-500 text-sm">No steps generated.</p>`;
+            }
+
+            const suggestionsList = document.getElementById('suggestions-list');
+            if (data.suggestions && data.suggestions.length > 0) {
+                data.suggestions.forEach((sug) => {
+                    let icon = sug.type === "warning" ? "⚠️" : sug.type === "error" ? "❌" : "✅";
+                    suggestionsList.innerHTML += `
+                        <div class="bg-[#0a0f1c] border border-[#1f2937] p-4 rounded-xl">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-lg">${icon}</span>
+                                <p class="font-semibold text-sm text-white">${sug.title}</p>
+                            </div>
+                            <p class="text-gray-400 text-xs leading-relaxed">${sug.description}</p>
+                        </div>
+                    `;
+                });
+            }
+
+            const foundBox = document.getElementById('found-keywords');
+            const missingBox = document.getElementById('missing-keywords');
+            let foundCount = 0, missingCount = 0;
+
+            if (data.keywords && data.keywords.length > 0) {
+                data.keywords.forEach((kw) => {
+                    if (kw.found) {
+                        foundCount++;
+                        foundBox.innerHTML += `<span class="text-xs bg-green-900/20 text-green-300 border border-green-900/50 px-2.5 py-1 rounded-md">${kw.word}</span>`;
+                    } else {
+                        missingCount++;
+                        missingBox.innerHTML += `<span class="text-xs bg-red-900/20 text-red-300 border border-red-900/50 px-2.5 py-1 rounded-md">${kw.word}</span>`;
+                    }
+                });
+            }
+            document.getElementById('found-count').innerText = foundCount;
+            document.getElementById('missing-count').innerText = missingCount;
+
+            if (data.extractedSkills) {
+                document.getElementById('skills-count').innerText = data.extractedSkills.length;
+            }
+
+            document.getElementById('loading-screen').classList.add('hidden');
+            document.getElementById('analysis-content').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

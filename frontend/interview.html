@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep AI - Mock Interview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; }
+        input[type="email"], input[type="password"], input[type="text"] {
+            background-color: #0a0f1c !important;
+            color: white !important;
+        }
+        
+        /* POPUP CSS */
+        #custom-alert {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        #custom-alert.show { display: flex; }
+        .alert-card {
+            background: #111827;
+            border: 1px solid #3a2f8a;
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.2s ease-out;
+            text-align: center;
+            color: white;
+        }
+        #custom-alert.show .alert-card { transform: scale(1); }
+        .alert-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #6a5acd, transparent);
+        }
+        .alert-icon-box {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: rgba(106, 90, 205, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        .alert-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .alert-message { font-size: 14px; color: #9ca3af; margin-bottom: 24px; }
+        .alert-btn {
+            width: 100%;
+            background: #6a5acd;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .alert-btn:hover { background: #5a4bbd; }
+    </style>
+</head>
+<body class="text-white h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#111827] border-r border-[#1f2937] flex flex-col justify-between hidden md:flex h-full shrink-0">
+        <div>
+            <div class="flex items-center gap-2 p-6">
+                <div class="bg-[#6a5acd] text-white font-bold rounded-md w-8 h-8 flex items-center justify-center shadow-lg">C</div>
+                <span class="font-bold text-sm tracking-wide text-white">CareerPrep AI</span>
+            </div>
+            <nav class="flex flex-col gap-1 px-4">
+                <a href="dashboard.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Dashboard</a>
+                <a href="analysis.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> CV Analysis</a>
+                <a href="skills.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Skills Profile</a>
+                <a href="jobs.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Job Matches</a>
+                <a href="interview.html" class="bg-[#1f2937] text-white px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#6a5acd]"></span> Mock Interview</a>
+                <a href="history.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Interview History</a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-[#1f2937]">
+            <button onclick="logout()" class="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-[#1f2937] transition text-left">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#6a5acd] to-[#8b7df5] flex items-center justify-center text-xs font-bold text-white shadow-md" id="user-initials">U</div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-semibold text-white truncate" id="sidebar-username">User</p>
+                    <p class="text-xs text-gray-500">Log out</p>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-hidden relative">
+        
+        <!-- SETUP SCREEN -->
+        <div id="setup-screen" class="h-full overflow-y-auto p-8">
+            <header class="mb-8">
+                <h1 class="text-2xl font-bold mb-1">Interview Setup</h1>
+                <p class="text-gray-400 text-sm">Configure your mock interview settings</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-[#111827] border border-[#1f2937] rounded-xl p-6">
+                    <h2 class="text-lg font-bold mb-6 border-b border-[#1f2937] pb-4">Configure Interview</h2>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Target Role</label>
+                            <input type="text" id="setup-role" readonly placeholder="Role will be selected from Job" 
+                                class="w-full bg-[#0a0f1c] border border-[#1f2937] rounded-lg px-4 py-3 text-gray-400 text-sm focus:outline-none cursor-not-allowed transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Difficulty Level</label>
+                            <div class="flex gap-3" id="difficulty-buttons">
+                                <button data-val="Easy" class="diff-btn px-6 py-2 rounded-lg text-sm font-medium transition border bg-[#0a0f1c] border-[#1f2937] text-gray-400 hover:text-white">Easy</button>
+                                <button data-val="Medium" class="diff-btn px-6 py-2 rounded-lg text-sm font-medium transition border bg-[#6a5acd]/20 border-[#6a5acd] text-[#8b7df5]">Medium</button>
+                                <button data-val="Hard" class="diff-btn px-6 py-2 rounded-lg text-sm font-medium transition border bg-[#0a0f1c] border-[#1f2937] text-gray-400 hover:text-white">Hard</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Duration</label>
+                            <div class="flex gap-3" id="duration-buttons">
+                                <button data-val="15" class="dur-btn px-6 py-2 rounded-lg text-sm font-medium transition border bg-[#6a5acd]/20 border-[#6a5acd] text-[#8b7df5]">15 mins</button>
+                                <button data-val="30" class="dur-btn px-6 py-2 rounded-lg text-sm font-medium transition border bg-[#0a0f1c] border-[#1f2937] text-gray-400 hover:text-white">30 mins</button>
+                                <button data-val="45" class="dur-btn px-6 py-2 rounded-lg text-sm font-medium transition border bg-[#0a0f1c] border-[#1f2937] text-gray-400 hover:text-white">45 mins</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="start-interview-btn" class="w-full mt-8 bg-[#6a5acd] hover:bg-[#5a4bbd] text-white py-3 rounded-lg font-bold transition shadow-lg">
+                        Start Mock Interview
+                    </button>
+                </div>
+
+                <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6 h-fit">
+                    <h3 class="text-lg font-bold mb-4">What to expect</h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3 text-sm text-gray-300"><span class="text-[#6a5acd]">•</span> Questions based on your role.</li>
+                        <li class="flex gap-3 text-sm text-gray-300"><span class="text-[#6a5acd]">•</span> Real-time scoring on your answers.</li>
+                        <li class="flex gap-3 text-sm text-gray-300"><span class="text-[#6a5acd]">•</span> Detailed feedback at the end.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHAT SCREEN -->
+        <div id="chat-screen" class="hidden h-full flex flex-col bg-[#0a0f1c]">
+            <div class="p-6 border-b border-[#1f2937] flex justify-between items-center bg-[#111827]">
+                <div>
+                    <h2 class="font-bold text-lg">Mock Interview</h2>
+                    <p class="text-xs text-gray-400">Role: <span id="chat-role" class="font-medium text-white">Software Engineer</span></p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="text-lg font-bold text-[#8b7df5] bg-[#1f2937] px-4 py-1.5 rounded-lg border border-[#2d3748]" id="timer">
+                        15:00
+                    </div>
+                    <button id="end-interview-btn" class="bg-red-600/10 hover:bg-red-600/20 text-red-500 border border-red-900/50 px-4 py-2 rounded-lg text-sm font-bold transition">
+                        End
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-6 space-y-4" id="chat-messages"></div>
+
+            <div class="p-4 bg-[#111827] border-t border-[#1f2937]">
+                <div class="flex gap-3">
+                    <input type="text" id="chat-input" placeholder="Type your answer here..." 
+                        class="flex-1 bg-[#0a0f1c] border border-[#1f2937] rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#6a5acd] transition">
+                    <button id="send-btn" class="bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-6 rounded-lg font-semibold transition">
+                        Send
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- POPUP HTML DIRECT INSIDE -->
+    <div id="custom-alert">
+        <div class="alert-card">
+            <div class="alert-icon-box" id="alert-icon">ℹ️</div>
+            <h3 class="alert-title" id="alert-title">Notice</h3>
+            <p class="alert-message" id="alert-message">Message here.</p>
+            <button class="alert-btn" onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- POPUP FUNCTIONS ---
+        function showAlert(message, type = 'info') {
+            const alertBox = document.getElementById('custom-alert');
+            const icon = document.getElementById('alert-icon');
+            const title = document.getElementById('alert-title');
+            const msg = document.getElementById('alert-message');
+            const oldBtn = alertBox.querySelector('.alert-btn');
+            const actionDiv = document.getElementById('alert-actions');
+
+            // Reset buttons
+            if(oldBtn) oldBtn.style.display = 'block';
+            if(actionDiv) actionDiv.remove();
+
+            if (type === 'error') {
+                icon.innerText = '❌'; title.innerText = 'Error'; title.style.color = '#f87171';
+            } else if (type === 'success') {
+                icon.innerText = '✅'; title.innerText = 'Success'; title.style.color = '#4ade80';
+            } else {
+                icon.innerText = 'ℹ️'; title.innerText = 'Notice'; title.style.color = '#ffffff';
+            }
+            msg.innerText = message;
+            alertBox.classList.add('show');
+        }
+
+        function showConfirm(message, onConfirm) {
+            const alertBox = document.getElementById('custom-alert');
+            const icon = document.getElementById('alert-icon');
+            const title = document.getElementById('alert-title');
+            const msg = document.getElementById('alert-message');
+            const oldBtn = alertBox.querySelector('.alert-btn');
+            
+            icon.innerText = '⚠️'; title.innerText = 'Are you sure?'; title.style.color = '#facc15'; msg.innerText = message;
+            
+            const btnContainer = alertBox.querySelector('.alert-card');
+            if(oldBtn) oldBtn.style.display = 'none';
+            
+            let actionDiv = document.getElementById('alert-actions');
+            if(!actionDiv) {
+                actionDiv = document.createElement('div');
+                actionDiv.id = 'alert-actions';
+                actionDiv.className = 'flex gap-3 mt-4';
+                btnContainer.appendChild(actionDiv);
+            }
+            
+            actionDiv.innerHTML = `
+                <button onclick="closeAlert()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-2.5 rounded-lg font-bold transition">No</button>
+                <button id="confirm-yes-btn" class="flex-1 bg-[#6a5acd] hover:bg-[#5a4bbd] text-white py-2.5 rounded-lg font-bold transition">Yes</button>
+            `;
+            
+            alertBox.classList.add('show');
+            
+            document.getElementById('confirm-yes-btn').onclick = () => {
+                closeAlert();
+                onConfirm();
+            };
+        }
+
+        function closeAlert() {
+            const alertBox = document.getElementById('custom-alert');
+            alertBox.classList.remove('show');
+            const oldBtn = alertBox.querySelector('.alert-btn');
+            const actionDiv = document.getElementById('alert-actions');
+            if(oldBtn) oldBtn.style.display = 'block';
+            if(actionDiv) actionDiv.remove();
+        }
+
+        // --- INTERVIEW LOGIC ---
+        const user = JSON.parse(localStorage.getItem('user'));
+        const userEmail = localStorage.getItem('user_email');
+        
+        if (user) {
+            document.getElementById('sidebar-username').innerText = user.name;
+            document.getElementById('user-initials').innerText = user.name.substring(0, 2).toUpperCase();
+        }
+
+        const savedRole = localStorage.getItem('target_interview_role');
+        const roleInput = document.getElementById('setup-role');
+        if (savedRole) {
+            roleInput.value = savedRole;
+        } else {
+            roleInput.value = "Software Engineer";
+        }
+        roleInput.classList.remove('text-gray-400');
+        roleInput.classList.add('text-white');
+
+        const analysisData = JSON.parse(localStorage.getItem('cv_analysis')) || {};
+        const userSkills = analysisData.extractedSkills || [];
+
+        let selectedDifficulty = "Medium";
+        let selectedDuration = 15;
+        let timeLeft = 15 * 60;
+        let timerInterval;
+        
+        let allQuestions = [];
+        let currentQuestionIndex = 0;
+        let interviewRole = "";
+        let interviewTranscript = [];
+
+        document.querySelectorAll('.diff-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.diff-btn').forEach(b => {
+                    b.classList.remove('bg-[#6a5acd]/20', 'border-[#6a5acd]', 'text-[#8b7df5]');
+                    b.classList.add('bg-[#0a0f1c]', 'border-[#1f2937]', 'text-gray-400');
+                });
+                e.target.classList.remove('bg-[#0a0f1c]', 'border-[#1f2937]', 'text-gray-400');
+                e.target.classList.add('bg-[#6a5acd]/20', 'border-[#6a5acd]', 'text-[#8b7df5]');
+                selectedDifficulty = e.target.getAttribute('data-val');
+            });
+        });
+
+        document.querySelectorAll('.dur-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.dur-btn').forEach(b => {
+                    b.classList.remove('bg-[#6a5acd]/20', 'border-[#6a5acd]', 'text-[#8b7df5]');
+                    b.classList.add('bg-[#0a0f1c]', 'border-[#1f2937]', 'text-gray-400');
+                });
+                e.target.classList.remove('bg-[#0a0f1c]', 'border-[#1f2937]', 'text-gray-400');
+                e.target.classList.add('bg-[#6a5acd]/20', 'border-[#6a5acd]', 'text-[#8b7df5]');
+                selectedDuration = parseInt(e.target.getAttribute('data-val'));
+            });
+        });
+
+        document.getElementById('start-interview-btn').addEventListener('click', async () => {
+            interviewRole = document.getElementById('setup-role').value;
+            document.getElementById('chat-role').innerText = interviewRole;
+            
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('chat-screen').classList.remove('hidden');
+            
+            addMessage("ai", `Hello! I am your AI interviewer today. I will be interviewing you for the <b>${interviewRole}</b> role with <b>${selectedDifficulty}</b> difficulty. Let's begin...`);
+
+            timeLeft = selectedDuration * 60;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) endInterview();
+            }, 1000);
+
+            showTyping();
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/mock-interview', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        role: interviewRole, 
+                        difficulty: selectedDifficulty,
+                        skills: userSkills
+                    })
+                });
+
+                const data = await response.json();
+                removeTyping();
+
+                if (response.ok && data.questions) {
+                    allQuestions = data.questions;
+                    currentQuestionIndex = 0;
+                    askNextQuestion();
+                } else {
+                    addMessage("ai", "Sorry, I couldn't generate questions. Please try again.");
+                }
+            } catch (err) {
+                removeTyping();
+                addMessage("ai", "Backend server error. Please check if server is running.");
+            }
+        });
+
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const chatMessages = document.getElementById('chat-messages');
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer').innerText = `${m}:${s}`;
+        }
+
+        function addMessage(sender, text) {
+            const div = document.createElement('div');
+            div.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            const bubble = `
+                <div class="max-w-[75%] p-4 rounded-xl text-sm leading-relaxed ${
+                    sender === 'user' ? 'bg-[#6a5acd] text-white rounded-br-none' : 'bg-[#1f2937] text-gray-200 rounded-bl-none border border-[#2d3748]'
+                }">
+                    ${text}
+                </div>
+            `;
+            div.innerHTML = bubble;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function showTyping() {
+            const div = document.createElement('div');
+            div.id = 'typing-indicator';
+            div.className = `flex justify-start`;
+            div.innerHTML = `
+                <div class="bg-[#1f2937] border border-[#2d3748] p-4 rounded-xl rounded-bl-none flex gap-1 items-center">
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"></div>
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                    <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></div>
+                </div>
+            `;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTyping() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        function askNextQuestion() {
+            if (currentQuestionIndex < allQuestions.length) {
+                const q = allQuestions[currentQuestionIndex];
+                addMessage("ai", `<b>Question ${currentQuestionIndex + 1}:</b><br>${q}`);
+            } else {
+                addMessage("ai", "That concludes our interview. Thank you for your time! Click 'End' to see your results.");
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            addMessage('user', text);
+            
+            if (currentQuestionIndex < allQuestions.length) {
+                interviewTranscript.push({
+                    question: allQuestions[currentQuestionIndex],
+                    answer: text
+                });
+            }
+
+            chatInput.value = '';
+
+            if (currentQuestionIndex < allQuestions.length) {
+                currentQuestionIndex++;
+                showTyping();
+                setTimeout(() => {
+                    removeTyping();
+                    askNextQuestion();
+                }, 1500);
+            }
+        }
+
+        // YAHAN END BUTTON KA CUSTOM CONFIRM LAGAYA HAI
+        document.getElementById('end-interview-btn').addEventListener('click', () => {
+            showConfirm("Are you sure you want to end the interview and see your score?", () => {
+                endInterview();
+            });
+        });
+
+        async function endInterview() {
+            clearInterval(timerInterval);
+            
+            if (interviewTranscript.length === 0) {
+                showAlert("You didn't answer any questions. No score generated.", "error");
+                setTimeout(() => {
+                    window.location.href = "history.html";
+                }, 1500);
+                return;
+            }
+
+            addMessage("ai", "Interview ended. Analyzing your performance and generating scores...");
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/evaluate-interview', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        role: interviewRole,
+                        difficulty: selectedDifficulty,
+                        history: interviewTranscript,
+                        email: userEmail
+                    })
+                });
+
+                const scoreData = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('latest_scorecard', JSON.stringify(scoreData));
+                    showAlert("Interview Completed! Redirecting to your scorecard.", "success");
+                    setTimeout(() => {
+                        window.location.href = "scorecard.html";
+                    }, 1500);
+                } else {
+                    showAlert("Failed to generate score. Redirecting to history.", "error");
+                    setTimeout(() => {
+                        window.location.href = "history.html";
+                    }, 1500);
+                }
+            } catch (err) {
+                console.error(err);
+                showAlert("Server error while scoring. Redirecting to history.", "error");
+                setTimeout(() => {
+                    window.location.href = "history.html";
+                }, 1500);
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

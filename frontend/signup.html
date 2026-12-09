@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep AI - Sign Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; }
+        input[type="email"], input[type="password"], input[type="text"] {
+            background-color: #0a0f1c !important;
+            color: white !important;
+        }
+        
+        /* POPUP CSS */
+        #custom-alert {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        #custom-alert.show { display: flex; }
+        .alert-card {
+            background: #111827;
+            border: 1px solid #3a2f8a;
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.2s ease-out;
+            text-align: center;
+            color: white;
+        }
+        #custom-alert.show .alert-card { transform: scale(1); }
+        .alert-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #6a5acd, transparent);
+        }
+        .alert-icon-box {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: rgba(106, 90, 205, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        .alert-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .alert-message { font-size: 14px; color: #9ca3af; margin-bottom: 24px; }
+        .alert-btn {
+            width: 100%;
+            background: #6a5acd;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .alert-btn:hover { background: #5a4bbd; }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center relative overflow-hidden">
+
+    <!-- Background Design -->
+    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#2a2360] via-[#1a1f33] to-[#0a0f1c] z-[-1]"></div>
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-[#6a5acd] rounded-full mix-blend-multiply filter blur-3xl opacity-30 z-[-1]"></div>
+    <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 z-[-1]"></div>
+
+    <!-- Center Signup Card -->
+    <div class="bg-[#111827]/80 backdrop-blur-md border border-[#1f2937] p-8 rounded-2xl w-full max-w-md shadow-2xl relative overflow-hidden mx-4 my-8">
+        
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#6a5acd] to-transparent"></div>
+
+        <div class="text-center mb-6">
+            <div class="inline-flex items-center justify-center bg-[#6a5acd] text-white font-bold rounded-lg w-12 h-12 mb-4 shadow-lg text-xl">C</div>
+            <h2 class="text-3xl font-bold text-white mb-2">Create Account</h2>
+            <p class="text-gray-400 text-sm">Join to prepare for your dream job</p>
+        </div>
+
+        <form id="signupForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">Full Name</label>
+                <input type="text" id="name" required placeholder="Ali Asghar" 
+                    class="w-full bg-[#0a0f1c] text-white border border-[#1f2937] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#6a5acd] focus:ring-1 focus:ring-[#6a5acd] transition-all">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                <input type="email" id="email" required placeholder="you@example.com" 
+                    class="w-full bg-[#0a0f1c] text-white border border-[#1f2937] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#6a5acd] focus:ring-1 focus:ring-[#6a5acd] transition-all">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                <input type="password" id="password" required placeholder="••••••••" 
+                    class="w-full bg-[#0a0f1c] text-white border border-[#1f2937] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#6a5acd] focus:ring-1 focus:ring-[#6a5acd] transition-all">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-1">Confirm Password</label>
+                <input type="password" id="confirmPassword" required placeholder="••••••••" 
+                    class="w-full bg-[#0a0f1c] text-white border border-[#1f2937] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-[#6a5acd] focus:ring-1 focus:ring-[#6a5acd] transition-all">
+            </div>
+            
+            <button type="submit" id="signupBtn"
+                class="w-full bg-gradient-to-r from-[#6a5acd] to-[#8b7df5] hover:from-[#5a4bbd] hover:to-[#7a6cf0] text-white font-bold py-3 rounded-lg transition-all shadow-[0_0_15px_rgba(106,90,205,0.3)] hover:shadow-[0_0_25px_rgba(106,90,205,0.5)] mt-4">
+                Create Account
+            </button>
+        </form>
+
+        <p class="text-center text-sm text-gray-400 mt-6">
+            Already have an account? 
+            <a href="login.html" class="text-[#8b7df5] hover:text-white transition font-medium">Log in</a>
+        </p>
+    </div>
+
+    <!-- POPUP HTML DIRECT INSIDE -->
+    <div id="custom-alert">
+        <div class="alert-card">
+            <div class="alert-icon-box" id="alert-icon">ℹ️</div>
+            <h3 class="alert-title" id="alert-title">Notice</h3>
+            <p class="alert-message" id="alert-message">Message here.</p>
+            <button class="alert-btn" onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- POPUP FUNCTIONS ---
+        function showAlert(message, type = 'info') {
+            const alertBox = document.getElementById('custom-alert');
+            const icon = document.getElementById('alert-icon');
+            const title = document.getElementById('alert-title');
+            const msg = document.getElementById('alert-message');
+
+            if (type === 'error') {
+                icon.innerText = '❌'; title.innerText = 'Error'; title.style.color = '#f87171';
+            } else if (type === 'success') {
+                icon.innerText = '✅'; title.innerText = 'Success'; title.style.color = '#4ade80';
+            } else {
+                icon.innerText = 'ℹ️'; title.innerText = 'Notice'; title.style.color = '#ffffff';
+            }
+            msg.innerText = message;
+            alertBox.classList.add('show');
+        }
+
+        function closeAlert() {
+            document.getElementById('custom-alert').classList.remove('show');
+        }
+
+        // --- SIGNUP LOGIC ---
+        const signupForm = document.getElementById('signupForm');
+        const signupBtn = document.getElementById('signupBtn');
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                showAlert("Passwords do not match!", "error");
+                return;
+            }
+
+            const originalText = signupBtn.innerText;
+            signupBtn.innerText = "Creating Account...";
+            signupBtn.disabled = true;
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert("Account created successfully! Please log in.", "success");
+                    setTimeout(() => {
+                        window.location.href = 'login.html';
+                    }, 1500);
+                } else {
+                    showAlert(data.detail || "Email already exists or server error.", "error");
+                }
+            } catch (error) {
+                console.error(error);
+                showAlert("Server error! Make sure FastAPI backend is running.", "error");
+            } finally {
+                signupBtn.innerText = originalText;
+                signupBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

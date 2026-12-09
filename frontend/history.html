@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerPrep AI - Interview History</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0a0f1c; }
+        input[type="email"], input[type="password"], input[type="text"] {
+            background-color: #0a0f1c !important;
+            color: white !important;
+        }
+        
+        /* POPUP CSS */
+        #custom-alert {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        #custom-alert.show { display: flex; }
+        .alert-card {
+            background: #111827;
+            border: 1px solid #3a2f8a;
+            border-radius: 16px;
+            padding: 24px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.2s ease-out;
+            text-align: center;
+            color: white;
+        }
+        #custom-alert.show .alert-card { transform: scale(1); }
+        .alert-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, transparent, #6a5acd, transparent);
+        }
+        .alert-icon-box {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: rgba(106, 90, 205, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 24px;
+        }
+        .alert-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        .alert-message { font-size: 14px; color: #9ca3af; margin-bottom: 24px; }
+        .alert-btn {
+            width: 100%;
+            background: #6a5acd;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .alert-btn:hover { background: #5a4bbd; }
+    </style>
+</head>
+<body class="text-white h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#111827] border-r border-[#1f2937] flex flex-col justify-between hidden md:flex h-full shrink-0">
+        <div>
+            <div class="flex items-center gap-2 p-6">
+                <div class="bg-[#6a5acd] text-white font-bold rounded-md w-8 h-8 flex items-center justify-center shadow-lg">C</div>
+                <span class="font-bold text-sm tracking-wide text-white">CareerPrep AI</span>
+            </div>
+            <nav class="flex flex-col gap-1 px-4">
+                <a href="dashboard.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Dashboard</a>
+                <a href="analysis.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> CV Analysis</a>
+                <a href="skills.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Skills Profile</a>
+                <a href="jobs.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Job Matches</a>
+                <a href="interview.html" class="text-gray-400 hover:text-white hover:bg-[#1f2937] px-4 py-2.5 rounded-lg text-sm flex items-center gap-3 transition"><span class="w-2 h-2 rounded-full bg-gray-600"></span> Mock Interview</a>
+                <a href="history.html" class="bg-[#1f2937] text-white px-4 py-2.5 rounded-lg text-sm font-medium flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#6a5acd]"></span> Interview History</a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-[#1f2937]">
+            <button onclick="logout()" class="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-[#1f2937] transition text-left">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#6a5acd] to-[#8b7df5] flex items-center justify-center text-xs font-bold text-white shadow-md" id="user-initials">U</div>
+                <div class="overflow-hidden">
+                    <p class="text-sm font-semibold text-white truncate" id="sidebar-username">User</p>
+                    <p class="text-xs text-gray-500">Log out</p>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto p-8">
+        <header class="mb-8 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold mb-1">Interview History</h1>
+                <p class="text-gray-400 text-sm">Review your past mock interviews and scores</p>
+            </div>
+            <a href="interview.html" class="bg-[#6a5acd] hover:bg-[#5a4bbd] text-white px-5 py-2 rounded-md text-sm font-semibold transition shadow-lg">
+                + New Interview
+            </a>
+        </header>
+
+        <!-- Score Trend Graph -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-xl p-6 mb-8">
+            <h3 class="text-base font-bold mb-6">Score Trend</h3>
+            <div class="flex h-72 w-full relative">
+                <!-- Y-Axis -->
+                <div class="flex flex-col justify-between items-end pr-4 text-[10px] text-gray-500 h-[calc(100%-24px)] mb-6 w-8">
+                    <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+                </div>
+                <!-- Graph Area -->
+                <div id="graph-container" class="flex-1 flex items-end justify-around gap-4 pb-6 border-b border-l border-[#1f2937] relative">
+                    <div class="absolute inset-0 flex flex-col justify-between pointer-events-none h-[calc(100%-24px)]">
+                        <div class="w-full border-t border-[#1f2937]/50"></div>
+                        <div class="w-full border-t border-[#1f2937]/50"></div>
+                        <div class="w-full border-t border-[#1f2937]/50"></div>
+                        <div class="w-full border-t border-[#1f2937]/50"></div>
+                        <div class="w-full border-t border-[#1f2937]/50"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="bg-[#111827] border border-[#1f2937] rounded-xl overflow-hidden">
+            <div class="p-6 border-b border-[#1f2937]">
+                <h3 class="text-base font-bold">All Interviews</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-[#0a0f1c] text-gray-400 text-xs uppercase tracking-wider">
+                            <th class="px-6 py-4 font-medium">Role</th>
+                            <th class="px-6 py-4 font-medium">Date</th>
+                            <th class="px-6 py-4 font-medium">Score</th>
+                            <th class="px-6 py-4 font-medium">Status</th>
+                            <th class="px-6 py-4 font-medium text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body" class="divide-y divide-[#1f2937]"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- POPUP HTML DIRECT INSIDE -->
+    <div id="custom-alert">
+        <div class="alert-card">
+            <div class="alert-icon-box" id="alert-icon">ℹ️</div>
+            <h3 class="alert-title" id="alert-title">Notice</h3>
+            <p class="alert-message" id="alert-message">Message here.</p>
+            <button class="alert-btn" onclick="closeAlert()">OK</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- POPUP FUNCTIONS ---
+        function showAlert(message, type = 'info') {
+            const alertBox = document.getElementById('custom-alert');
+            const icon = document.getElementById('alert-icon');
+            const title = document.getElementById('alert-title');
+            const msg = document.getElementById('alert-message');
+
+            if (type === 'error') {
+                icon.innerText = '❌'; title.innerText = 'Error'; title.style.color = '#f87171';
+            } else if (type === 'success') {
+                icon.innerText = '✅'; title.innerText = 'Success'; title.style.color = '#4ade80';
+            } else {
+                icon.innerText = 'ℹ️'; title.innerText = 'Notice'; title.style.color = '#ffffff';
+            }
+            msg.innerText = message;
+            alertBox.classList.add('show');
+        }
+
+        function closeAlert() {
+            document.getElementById('custom-alert').classList.remove('show');
+        }
+
+        // --- HISTORY LOGIC ---
+        const user = JSON.parse(localStorage.getItem('user'));
+        const userEmail = localStorage.getItem('user_email');
+        
+        if (user) {
+            document.getElementById('sidebar-username').innerText = user.name;
+            const parts = user.name.split(" ");
+            document.getElementById('user-initials').innerText = parts.length > 1 ? (parts[0][0] + parts[1][0]).toUpperCase() : user.name.substring(0, 2).toUpperCase();
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        async function fetchHistory() {
+            if (!userEmail) return;
+            
+            try {
+                const res = await fetch(`http://127.0.0.1:8000/api/dashboard-data?email=${encodeURIComponent(userEmail)}`);
+                const data = await res.json();
+                
+                const tableBody = document.getElementById('history-table-body');
+                const graphContainer = document.getElementById('graph-container');
+                
+                tableBody.innerHTML = '';
+                const gridLines = graphContainer.querySelector('.absolute');
+                graphContainer.innerHTML = '';
+                if (gridLines) graphContainer.appendChild(gridLines);
+
+                if (data.interviews && data.interviews.length > 0) {
+                    
+                    // --- 1. Render Table ---
+                    data.interviews.forEach(item => {
+                        let scoreColor = "text-red-400";
+                        if (item.score >= 80) scoreColor = "text-green-400";
+                        else if (item.score >= 60) scoreColor = "text-yellow-400";
+
+                        tableBody.innerHTML += `
+                            <tr class="hover:bg-[#1a1f33] transition">
+                                <td class="px-6 py-4 text-sm font-medium text-white">${item.role}</td>
+                                <td class="px-6 py-4 text-sm text-gray-400">${item.date}</td>
+                                <td class="px-6 py-4"><span class="text-sm font-bold ${scoreColor}">${item.score}/100</span></td>
+                                <td class="px-6 py-4"><span class="text-xs bg-green-900/30 text-green-400 px-2 py-1 rounded border border-green-800">Completed</span></td>
+                                <td class="px-6 py-4 text-right"><a href="scorecard.html" class="text-sm text-[#8b7df5] hover:text-white transition font-medium">View Details</a></td>
+                            </tr>
+                        `;
+                    });
+
+                    // --- 2. Render Graph ---
+                    const allInterviews = [...data.interviews].reverse();
+                    
+                    allInterviews.forEach((item, index) => {
+                        const heightPercent = item.score; 
+                        const isLatest = index === allInterviews.length - 1;
+                        
+                        graphContainer.innerHTML += `
+                            <div class="flex flex-col items-center justify-end h-full flex-1 relative z-10 group">
+                                <div class="w-full max-w-[80px] rounded-t-sm transition-all duration-500 ${isLatest ? 'bg-[#6a5acd]' : 'bg-[#2d3748] group-hover:bg-[#4a5568]'}" style="height: ${heightPercent}%"></div>
+                                <span class="text-[10px] text-gray-500 absolute -bottom-6">W${index + 1}</span>
+                            </div>
+                        `;
+                    });
+
+                } else {
+                    tableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-10 text-center text-gray-500">No interviews taken yet.</td></tr>`;
+                    graphContainer.innerHTML += `<p class="text-gray-500 text-sm w-full text-center py-10">Not enough data for graph.</p>`;
+                }
+            } catch (e) { 
+                console.error(e);
+                document.getElementById('history-table-body').innerHTML = `<tr><td colspan="5" class="px-6 py-10 text-center text-red-400">Failed to load data.</td></tr>`;
+            }
+        }
+
+        fetchHistory();
+    </script>
+</body>
+</html>
